@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大提琴声音监听</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <p class="eyebrow">Cello Listener</p>
+        <h1>大提琴声音监听网页</h1>
+        <p class="intro">
+          点击开始后，网页会调用麦克风，实时判断当前声音的主频、音名，以及它是否落在大提琴常见音域内。
+        </p>
+
+        <div class="actions">
+          <button id="startButton">开始监听</button>
+          <button id="stopButton" disabled>停止</button>
+        </div>
+
+        <div class="status-card">
+          <div>
+            <span class="label">状态</span>
+            <strong id="statusText">未启动</strong>
+          </div>
+          <div>
+            <span class="label">音量</span>
+            <strong id="volumeText">0%</strong>
+          </div>
+        </div>
+
+        <section class="sensitivity-panel">
+          <div class="sensitivity-header">
+            <div>
+              <span class="label">灵敏度</span>
+              <strong id="sensitivityValueText">65%</strong>
+            </div>
+            <span class="sensitivity-hint">越高越容易判成大提琴</span>
+          </div>
+          <input
+            id="sensitivitySlider"
+            class="sensitivity-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="65"
+          />
+        </section>
+
+        <section class="sensitivity-panel filter-panel">
+          <label class="voice-filter-row" for="voiceFilterCheckbox">
+            <div>
+              <span class="label">人声过滤</span>
+              <strong id="voiceFilterText">已开启</strong>
+            </div>
+            <input id="voiceFilterCheckbox" type="checkbox" checked />
+          </label>
+          <p class="filter-note">只过滤明显像唱歌的人声，避免把大提琴也一起挡掉。</p>
+        </section>
+
+        <div class="grid">
+          <article class="metric">
+            <span class="label">频率</span>
+            <strong id="frequencyText">-- Hz</strong>
+          </article>
+          <article class="metric">
+            <span class="label">音名</span>
+            <strong id="noteText">--</strong>
+          </article>
+          <article class="metric">
+            <span class="label">最接近弦</span>
+            <strong id="stringText">--</strong>
+          </article>
+          <article class="metric">
+            <span class="label">判断</span>
+            <strong id="rangeText">等待输入</strong>
+          </article>
+        </div>
+
+        <div class="grid session-grid">
+          <article class="metric">
+            <span class="label">本段累计</span>
+            <strong id="currentDurationText">00:00</strong>
+          </article>
+          <article class="metric">
+            <span class="label">历史总时长</span>
+            <strong id="totalDurationText">00:00</strong>
+          </article>
+          <article class="metric">
+            <span class="label">有效段数</span>
+            <strong id="segmentCountText">0</strong>
+          </article>
+          <article class="metric">
+            <span class="label">识别策略</span>
+            <strong id="filterText">标准</strong>
+          </article>
+        </div>
+
+        <div class="meter">
+          <div id="meterFill" class="meter-fill"></div>
+        </div>
+
+        <canvas id="waveform" width="900" height="220"></canvas>
+
+        <section class="history">
+          <div class="history-header">
+            <div>
+              <span class="label">记录历史</span>
+              <strong>大提琴演奏片段</strong>
+            </div>
+            <button id="clearHistoryButton" class="secondary-button">清空记录</button>
+          </div>
+          <div id="historyEmpty" class="history-empty">还没有记录到有效的大提琴片段。</div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+
+        <ul class="tips">
+          <li>建议用 Chrome 或 Edge 打开。</li>
+          <li>如果浏览器不允许麦克风，请手动点允许。</li>
+          <li>最好通过 `http://localhost` 打开，不要直接双击 `file://`。</li>
+          <li>现在只有在频率稳定且频谱更接近弦乐时，才会计入大提琴时长。</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
